@@ -1,0 +1,91 @@
+{
+  "smoke": {
+    "tide_header": "ebb",
+    "cow_matches_cattle": "Cattle",
+    "cow_facts": [
+      "By 2022, there were over 940 million cattle in the world.",
+      "Small cattle breeds, such as the miniature Zebu, are kept as pets.",
+      "Cattle have cloven hooves and walk on just two toes on each foot.",
+      "The word cattle traces back to Latin caput, meaning head.",
+      "Cattle have one large stomach with four compartments.",
+      "Cattle can have horns that do not branch and are not shed every year.",
+      "Bulls of the Chianina cattle breed can stand up to 1.8 m tall and weigh as much as 1,280 kg."
+    ],
+    "repeat_reader_no_duplicates": true,
+    "plural_match": "exact",
+    "typo_match": "fuzzy",
+    "typo_matched_topic": "Octopus",
+    "mercury_ambiguous": true,
+    "mercury_senses": [
+      "Mercury (planet)",
+      "Mercury (element)",
+      "Mercury (mythology)"
+    ],
+    "empty_topic": {
+      "count": 0,
+      "latency_ms": 2.341,
+      "tide": "ebb"
+    },
+    "strict_safety": {
+      "count": 1,
+      "tiers": [
+        "standard"
+      ]
+    },
+    "age_band": {
+      "count": 1,
+      "bands": [
+        [
+          6,
+          12
+        ]
+      ]
+    },
+    "retraction": {
+      "probe_fact_id": 35,
+      "visible_before": true,
+      "status": "retracted",
+      "absent_immediately": true
+    },
+    "audit": {
+      "retracted": true,
+      "has_evidence": true,
+      "has_checks": true,
+      "has_cost": true
+    }
+  },
+  "load": {
+    "method": "closed-loop, N threads fetching back-to-back (stdlib urllib)",
+    "workers": 32,
+    "target_qps": 2000,
+    "duration_s": 24.99,
+    "requests": 8476,
+    "achieved_qps": 339.1,
+    "statuses": {
+      "200": 8472,
+      "0": 4
+    },
+    "tide_header_ok": 8472,
+    "server_latency_ms": {
+      "count": 8472,
+      "min": 0.022,
+      "p50": 0.056,
+      "p90": 0.354,
+      "p95": 0.409,
+      "p99": 0.687,
+      "max": 22.09,
+      "mean": 0.116
+    },
+    "client_roundtrip_ms": {
+      "count": 8476,
+      "min": 7.096,
+      "p50": 35.584,
+      "p90": 51.042,
+      "p95": 57.929,
+      "p99": 92.155,
+      "max": 15017.094,
+      "mean": 44.718
+    },
+    "note": "Prototype: SQLite file + in-process hot cache, 3 uvicorn worker processes on one laptop. 50M-fact design (docs/DESIGN_NOTE.pdf) shards this across Redis/Postgres nodes; server_latency_ms is measured inside fetch()."
+  }
+}
